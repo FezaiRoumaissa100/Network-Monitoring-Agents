@@ -46,7 +46,7 @@ public class AgentLocal extends Agent {
         System.out.println("[" + hostId + "] Agent Local démarré - Seuils CPU:" + thresholdCpu + "% MEM:" + thresholdMem + "%");
         logMessage("Agent démarré");
         
-        addBehaviour(new SurveillanceBehaviour(this, intervalMs));
+    addBehaviour(new SurveillanceBehaviour(this, intervalMs));
     }
     
     protected void takeDown() {
@@ -268,5 +268,7 @@ public class AgentLocal extends Agent {
             // Silencieux - erreur log non critique
         }
     }
+
+    // MessageReceptionBehaviour removed: audits are now performed by mobile agents dispatched by the server.
 }
 

@@ -8,6 +8,14 @@ import java.sql.SQLException;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.PrintWriter;
+import java.util.List;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.Collections;
+import java.util.UUID;
+
+import jade.lang.acl.ACLMessage;
+import jade.core.AID;
 
 /**
  * Agent Serveur Central
@@ -20,6 +28,11 @@ public class AgentServeurCentral extends Agent {
     private String logPath = "/home/rna/TP/logs/server.log";
     private Connection dbConnection;
     
+    // Aggregation / incident detection
+    private final List<Alert> recentAlerts = Collections.synchronizedList(new ArrayList<Alert>());
+    private int windowSeconds = 60; // fenêtre d'agrégation
+    private int thresholdCollective = 3; // si >= 3 hosts alors collectif (configurable)
+    
     protected void setup() {
         System.out.println("[SERVER] Agent Serveur Central démarré");
         
@@ -30,6 +43,23 @@ public class AgentServeurCentral extends Agent {
         addBehaviour(new ReceptionAlerteBehaviour());
         
         logMessage("Serveur démarré");
+    }
+
+    /**
+     * Représentation interne d'une alerte pour agrégation
+     */
+    private static class Alert {
+        String host;
+        String type;
+        float value;
+        long timestamp;
+
+        Alert(String host, String type, float value, long timestamp) {
+            this.host = host;
+            this.type = type;
+            this.value = value;
+            this.timestamp = timestamp;
+        }
     }
     
     protected void takeDown() {
@@ -64,6 +94,8 @@ public class AgentServeurCentral extends Agent {
                         traiterAnomalieMem(content);
                     } else if (convId.equals("anomalie-bw")) {
                         traiterAnomalieBW(content);
+                    } else if (convId.equals("audit-report")) {
+                        traiterAuditReport(content);
                     }
                 } catch (Exception e) {
                     System.err.println("[SERVER] Erreur traitement: " + e.getMessage());
@@ -72,6 +104,117 @@ public class AgentServeurCentral extends Agent {
             } else {
                 // Pas de message, bloquer jusqu'au prochain
                 block();
+            }
+        }
+    }
+
+    /**
+     * Ajouter une alerte en mémoire et évaluer l'incident
+     */
+    private void addRecentAlert(String type, String host, float value) {
+        long now = System.currentTimeMillis();
+        recentAlerts.add(new Alert(host, type, value, now));
+        pruneOldAlerts();
+        evaluateAlerts(type);
+    }
+
+    private void pruneOldAlerts() {
+        long cutoff = System.currentTimeMillis() - (windowSeconds * 1000L);
+        synchronized(recentAlerts) {
+            Iterator<Alert> it = recentAlerts.iterator();
+            while (it.hasNext()) {
+                Alert a = it.next();
+                if (a.timestamp < cutoff) it.remove();
+            }
+        }
+    }
+
+    private void evaluateAlerts(String type) {
+        // Collect unique hosts reporting this type in window
+        List<String> hosts = new ArrayList<String>();
+        synchronized(recentAlerts) {
+            for (Alert a : recentAlerts) {
+                if (a.type.equals(type) && !hosts.contains(a.host)) {
+                    hosts.add(a.host);
+                }
+            }
+        }
+
+        int uniqueHosts = hosts.size();
+        System.out.println("[SERVER] Aggregation: type=" + type + " hosts_in_window=" + uniqueHosts);
+
+        if (uniqueHosts >= thresholdCollective) {
+            // Collective incident
+            String incidentId = UUID.randomUUID().toString();
+            logMessage("INCIDENT COLLECTIF detected: " + type + " hosts=" + uniqueHosts + " incidentId=" + incidentId);
+            System.out.println("[SERVER] INCIDENT COLLECTIF: dispatching kill agents (incidentId=" + incidentId + ")");
+            // Dispatch kill agents to all hosts involved
+            for (String host : hosts) {
+                sendAuditRequest(host, incidentId, type, "kill");
+            }
+        } else {
+            // Individual or small-scale: dispatch audit agents to hosts with gentle corrective actions
+            for (String host : hosts) {
+                String incidentId = UUID.randomUUID().toString();
+                // Decide action based on type: CPU/MEM -> renice, BW -> throttle
+                String action = "renice";
+                if (type.equalsIgnoreCase("BW") || type.equalsIgnoreCase("bandwidth")) action = "throttle";
+                sendAuditRequest(host, incidentId, type, action);
+            }
+        }
+    }
+
+    private void sendAuditRequest(String host, String incidentId, String type, String action) {
+        try {
+            // Create a mobile audit agent locally and instruct it to move to the target container
+            Object[] args = new Object[] { host, incidentId, host, action };
+            jade.wrapper.ContainerController cc = getContainerController();
+            String agentName = "audit_" + host + "_" + incidentId.substring(0, 6);
+            jade.wrapper.AgentController ac = cc.createNewAgent(agentName, "AgentAuditMobile", args);
+            ac.start();
+            logMessage("Created AgentAuditMobile " + agentName + " for host " + host + " incident=" + incidentId + " type=" + type + " action=" + action);
+            System.out.println("[SERVER] AgentAuditMobile created: " + agentName + " to audit " + host + " action=" + action);
+        } catch (Exception e) {
+            System.err.println("[SERVER] Erreur creation AgentAuditMobile: " + e.getMessage());
+        }
+    }
+
+    private void traiterAuditReport(String content) {
+        // Log the report and persist in DB
+        logMessage("AUDIT REPORT RECEIVED: " + content);
+        System.out.println("[SERVER] Audit report: " + content);
+
+        if (dbConnection != null) {
+            try {
+                String sql = "INSERT INTO audits (incident_id, host, report) VALUES (?, ?, ?)";
+                PreparedStatement stmt = dbConnection.prepareStatement(sql);
+                // Try to extract incident and host from content simple way
+                String incident = "";
+                String host = "";
+                try {
+                    if (content.contains("\"incident\":")) {
+                        int idx = content.indexOf("\"incident\":");
+                        int start = content.indexOf('"', idx + 11) + 1;
+                        int end = content.indexOf('"', start);
+                        incident = content.substring(start, end);
+                    }
+                    if (content.contains("\"host\":")) {
+                        int idx = content.indexOf("\"host\":");
+                        int start = content.indexOf('"', idx + 7) + 1;
+                        int end = content.indexOf('"', start);
+                        host = content.substring(start, end);
+                    }
+                } catch (Exception ex) {
+                    // ignore parse errors
+                }
+
+                stmt.setString(1, incident);
+                stmt.setString(2, host);
+                stmt.setString(3, content);
+                stmt.executeUpdate();
+                stmt.close();
+            } catch (SQLException e) {
+                System.err.println("[SERVER] Erreur INSERT audit: " + e.getMessage());
             }
         }
     }
@@ -166,6 +309,15 @@ public class AgentServeurCentral extends Agent {
             Class.forName("org.sqlite.JDBC");
             dbConnection = DriverManager.getConnection("jdbc:sqlite:" + dbPath);
             System.out.println("[SERVER] Connexion BD: OK");
+            // Ensure audits table exists
+            try {
+                String sqlCreate = "CREATE TABLE IF NOT EXISTS audits (id INTEGER PRIMARY KEY AUTOINCREMENT, incident_id TEXT, host TEXT, report TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP)";
+                PreparedStatement ps = dbConnection.prepareStatement(sqlCreate);
+                ps.execute();
+                ps.close();
+            } catch (SQLException e) {
+                System.err.println("[SERVER] Erreur creation table audits: " + e.getMessage());
+            }
         } catch (Exception e) {
             System.err.println("[SERVER] Erreur connexion BD: " + e.getMessage());
             System.err.println("[SERVER] Continuera sans BD");
