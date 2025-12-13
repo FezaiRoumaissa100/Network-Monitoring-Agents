@@ -1,6 +1,6 @@
 import jade.core.Agent;
 import jade.core.behaviours.OneShotBehaviour;
-import jade.core.ContainerID;
+import jade.core.Location;
 import jade.lang.acl.ACLMessage;
 import jade.core.AID;
 
@@ -8,16 +8,16 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 
 /**
- * AgentAuditMobile
+ * AgentAuditMobile - VERSION CORRIGÉE
  * Créé par le serveur puis migre vers le container cible pour exécuter un audit local
- * Arguments attendus: targetContainerName, incidentId, targetHost
+ * Arguments attendus: targetContainerName, incidentId, targetHost, action
  */
 public class AgentAuditMobile extends Agent {
 
     private String targetContainer = null;
     private String incidentId = null;
     private String targetHost = null;
-    private String action = null; // renice, throttle, kill, or null
+    private String action = null;
 
     protected void setup() {
         Object[] args = getArguments();
@@ -30,41 +30,68 @@ public class AgentAuditMobile extends Agent {
             }
         }
 
+        System.out.println("[AgentAuditMobile] Créé - Target: " + targetContainer + " | Host: " + targetHost);
+
         addBehaviour(new OneShotBehaviour() {
             public void action() {
                 try {
-                    String currentContainer = getContainerController().getContainerName();
+                    String currentContainer = here().getName();
+                    System.out.println("[AgentAuditMobile] Container actuel: " + currentContainer);
+                    
                     if (targetContainer != null && !targetContainer.equals(currentContainer)) {
-                        // Move to target container
-                        doMove(new ContainerID(targetContainer, null));
-                        // afterMove will perform the audit
+                        System.out.println("[AgentAuditMobile] Tentative de migration vers: " + targetContainer);
+                        
+                        // CORRECTION : Utiliser here().getID() au lieu de new ContainerID
+                        Location destination = here();
+                        
+                        // Chercher le container dans la plateforme
+                        try {
+                            jade.core.ContainerID cid = new jade.core.ContainerID();
+                            cid.setName(targetContainer);
+                            cid.setAddress(null); // JADE le résout automatiquement
+                            
+                            doMove(cid);
+                            System.out.println("[AgentAuditMobile] Migration lancée vers " + targetContainer);
+                        } catch (Exception e) {
+                            System.err.println("[AgentAuditMobile] ERREUR migration: " + e.getMessage());
+                            e.printStackTrace();
+                            
+                            // Si migration échoue, faire l'audit localement quand même
+                            System.out.println("[AgentAuditMobile] Migration impossible, audit local");
+                            performAuditAndReport();
+                            doDelete();
+                        }
                     } else {
-                        // Already on target container, perform audit now
+                        System.out.println("[AgentAuditMobile] Déjà sur le bon container, audit immédiat");
                         performAuditAndReport();
                         doDelete();
                     }
                 } catch (Exception e) {
-                    System.err.println("[AgentAuditMobile] Error during move/audit: " + e.getMessage());
+                    System.err.println("[AgentAuditMobile] Erreur setup: " + e.getMessage());
+                    e.printStackTrace();
                     doDelete();
                 }
             }
         });
     }
 
-    public void afterMove() {
-        // Called after migration
+    protected void afterMove() {
+        System.out.println("[AgentAuditMobile] afterMove() appelé - Container: " + here().getName());
         performAuditAndReport();
         doDelete();
     }
 
     private void performAuditAndReport() {
         try {
+            System.out.println("[AgentAuditMobile] Début audit sur " + here().getName());
+            
             String metrics = execCmd("python3 /home/rna/TP/scripts/monitor.py metrics");
             String bw = execCmd("python3 /home/rna/TP/scripts/monitor.py bandwidth 1");
             String procs = execCmd("python3 /home/rna/TP/scripts/monitor.py processes 5");
 
             String report = "{\"host\":\"" + (targetHost != null ? targetHost : getLocalName()) + "\"";
             report += ",\"incident\":\"" + (incidentId != null ? incidentId : "") + "\"";
+            report += ",\"container\":\"" + here().getName() + "\"";
             report += ",\"metrics\":" + safeJson(metrics);
             report += ",\"bandwidth\":" + safeJson(bw);
             report += ",\"processes\":" + safeJson(procs) + "}";
@@ -74,29 +101,34 @@ public class AgentAuditMobile extends Agent {
             msg.setConversationId("audit-report");
             msg.setContent(report);
             send(msg);
-            System.out.println("[AgentAuditMobile] Audit report sent for " + (targetHost != null ? targetHost : getLocalName()));
-            // Perform corrective action if requested
+            
+            System.out.println("[AgentAuditMobile] Rapport d'audit envoyé pour " + targetHost);
+            
+            // Exécuter l'action corrective
             if (action != null) {
+                System.out.println("[AgentAuditMobile] Exécution action: " + action);
                 String actionResult = performAction(action, procs, bw, metrics);
-                // send action result to server
+                
                 ACLMessage am = new ACLMessage(ACLMessage.INFORM);
                 am.addReceiver(new AID("server-agent", AID.ISLOCALNAME));
                 am.setConversationId("action-report");
-                am.setContent("INCIDENT:" + (incidentId!=null?incidentId:"") + "|HOST:" + (targetHost!=null?targetHost:getLocalName()) + "|ACTION:" + action + "|RESULT:" + actionResult);
+                am.setContent("INCIDENT:" + (incidentId!=null?incidentId:"") + 
+                             "|HOST:" + (targetHost!=null?targetHost:getLocalName()) + 
+                             "|ACTION:" + action + 
+                             "|RESULT:" + actionResult);
                 send(am);
+                
+                System.out.println("[AgentAuditMobile] Rapport d'action envoyé: " + actionResult);
             }
         } catch (Exception e) {
-            System.err.println("[AgentAuditMobile] performAuditAndReport error: " + e.getMessage());
+            System.err.println("[AgentAuditMobile] Erreur audit: " + e.getMessage());
+            e.printStackTrace();
         }
     }
 
-    /**
-     * Perform the corrective action: renice, throttle, or kill based on action string.
-     * Uses simple parsing of procs JSON to find top PID.
-     */
     private String performAction(String action, String procsJson, String bwJson, String metricsJson) {
         try {
-            // find first pid in procsJson
+            // Trouver le premier PID dans le JSON
             int idx = procsJson.indexOf("\"pid\"");
             String pid = "";
             if (idx != -1) {
@@ -111,16 +143,18 @@ public class AgentAuditMobile extends Agent {
                 String cmd = "sudo renice +10 -p " + pid;
                 execCmd(cmd);
                 return "RENICED_PID_" + pid;
+                
             } else if (action.equalsIgnoreCase("throttle")) {
-                // Apply tc throttle on eth0 to 5mbit (example)
                 String cmd = "sudo tc qdisc replace dev eth0 root tbf rate 5mbit burst 32kbit latency 400ms";
                 execCmd(cmd);
                 return "THROTTLE_APPLIED_5mbit";
+                
             } else if (action.equalsIgnoreCase("kill")) {
                 if (pid.isEmpty()) return "NO_PID_FOUND";
                 String cmd = "sudo kill -9 " + pid;
                 execCmd(cmd);
                 return "KILLED_PID_" + pid;
+                
             } else {
                 return "UNKNOWN_ACTION";
             }
@@ -146,10 +180,8 @@ public class AgentAuditMobile extends Agent {
 
     private String safeJson(String s) {
         if (s == null) return "null";
-        // If already a JSON (starts with { or [), return as-is, else quote string
         s = s.trim();
         if (s.startsWith("{") || s.startsWith("[")) return s;
-        // Escape inner quotes
         s = s.replace("\\", "\\\\").replace("\"", "\\\"");
         return "\"" + s + "\"";
     }

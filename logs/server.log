@@ -1,34 +1,240 @@
-[2025-12-12 09:51:43] Serveur démarré
-[2025-12-12 09:53:14] Serveur arrêté
-[2025-12-12 09:54:30] Serveur démarré
-[2025-12-12 10:00:45] Serveur arrêté
-[2025-12-12 10:02:15] Serveur démarré
-[2025-12-12 10:28:38] Serveur arrêté
-[2025-12-12 10:31:00] Serveur démarré
-[2025-12-12 11:01:22] Serveur arrêté
-[2025-12-12 11:12:27] Serveur démarré
-[2025-12-12 13:04:25] ALERTE: u2 CPU=82.4%
-[2025-12-12 13:04:35] ALERTE: u2 MEM=82.1%
-[2025-12-12 13:04:49] ALERTE: u2 CPU=87.6%
-[2025-12-12 13:05:02] ALERTE: u2 CPU=96.4%
-[2025-12-12 17:09:49] ALERTE: u2 MEM=94.0%
-[2025-12-12 17:09:50] ALERTE: u2 CPU=80.9%
-[2025-12-12 17:10:17] ALERTE: u2 CPU=85.6%
-[2025-12-12 17:10:28] ALERTE: u2 CPU=110.0%
-[2025-12-12 17:10:43] ALERTE: u2 CPU=97.9%
-[2025-12-12 17:10:49] ALERTE: u2 MEM=73.7%
-[2025-12-12 17:11:00] ALERTE: u2 MEM=80.9%
-[2025-12-12 17:11:12] ALERTE: u2 MEM=83.0%
-[2025-12-12 17:11:22] ALERTE: u2 CPU=96.1%
-[2025-12-12 17:31:55] Serveur arrêté
-[2025-12-12 17:32:30] Serveur démarré
-[2025-12-12 17:32:42] ALERTE: u2 MEM=97.5%
-[2025-12-12 17:32:50] ALERTE: u2 MEM=85.5%
-[2025-12-12 17:32:58] ALERTE: u2 MEM=91.9%
-[2025-12-12 17:33:10] ALERTE: u2 CPU=92.6%
-[2025-12-12 17:33:17] ALERTE: u2 CPU=97.7%
-[2025-12-12 17:33:31] ALERTE: u2 BW=60.4 Mbps
-[2025-12-12 17:33:42] ALERTE: u2 MEM=82.7%
-[2025-12-12 17:33:48] ALERTE: u2 BW=96.2 Mbps
-[2025-12-12 17:33:59] ALERTE: u2 CPU=88.2%
-[2025-12-12 17:34:10] ALERTE: u2 CPU=107.0%
+[2025-12-13 10:36:54] Serveur demarre
+[2025-12-13 10:38:13] AgentMobile cree: audit_u2_1765618693532 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:38:13] ALERTE CPU: u2 = 11.6%
+[2025-12-13 10:38:28] AgentMobile cree: audit_u2_1765618708817 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:38:28] ALERTE CPU: u2 = 13.0%
+[2025-12-13 10:38:50] AgentMobile cree: audit_u2_1765618730768 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:38:50] ALERTE CPU: u2 = 11.1%
+[2025-12-13 10:39:19] AgentMobile cree: audit_u2_1765618759712 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:39:19] ALERTE CPU: u2 = 35.1%
+[2025-12-13 10:39:27] AgentMobile cree: audit_u2_1765618767015 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:39:27] ALERTE CPU: u2 = 52.8%
+[2025-12-13 10:39:34] AgentMobile cree: audit_u2_1765618774280 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:39:34] ALERTE CPU: u2 = 26.4%
+[2025-12-13 10:40:56] AgentMobile cree: audit_u2_1765618856134 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:40:56] ALERTE CPU: u2 = 17.6%
+[2025-12-13 10:41:03] AgentMobile cree: audit_u2_1765618863366 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:41:03] ALERTE CPU: u2 = 20.9%
+[2025-12-13 10:41:10] AgentMobile cree: audit_u2_1765618870550 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:41:10] ALERTE CPU: u2 = 22.9%
+[2025-12-13 10:41:17] AgentMobile cree: audit_u2_1765618877843 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:41:17] ALERTE CPU: u2 = 29.1%
+[2025-12-13 10:41:25] AgentMobile cree: audit_u2_1765618885212 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:41:25] ALERTE CPU: u2 = 59.7%
+[2025-12-13 10:41:33] AgentMobile cree: audit_u2_1765618893585 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:41:33] ALERTE CPU: u2 = 37.1%
+[2025-12-13 10:41:40] AgentMobile cree: audit_u2_1765618900777 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:41:40] ALERTE CPU: u2 = 11.8%
+[2025-12-13 10:41:42] Serveur arrete
+[2025-12-13 10:42:20] Serveur demarre
+[2025-12-13 10:43:01] AgentMobile cree: audit_u2_1765618981395 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:43:01] ALERTE CPU: u2 = 12.7%
+[2025-12-13 10:43:09] AgentMobile cree: audit_u2_1765618989170 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:43:09] ALERTE CPU: u2 = 22.7%
+[2025-12-13 10:43:16] AgentMobile cree: audit_u2_1765618996501 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:43:16] ALERTE CPU: u2 = 27.6%
+[2025-12-13 10:43:23] AgentMobile cree: audit_u2_1765619003849 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:43:23] ALERTE CPU: u2 = 15.6%
+[2025-12-13 10:43:31] AgentMobile cree: audit_u2_1765619011213 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:43:31] ALERTE CPU: u2 = 12.2%
+[2025-12-13 10:43:38] AgentMobile cree: audit_u2_1765619018598 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:43:38] ALERTE CPU: u2 = 46.3%
+[2025-12-13 10:43:45] AgentMobile cree: audit_u2_1765619025907 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:43:45] ALERTE CPU: u2 = 12.5%
+[2025-12-13 10:43:53] AgentMobile cree: audit_u2_1765619033356 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:43:53] ALERTE CPU: u2 = 67.8%
+[2025-12-13 10:44:00] AgentMobile cree: audit_u2_1765619040778 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:44:00] ALERTE CPU: u2 = 41.0%
+[2025-12-13 10:44:08] AgentMobile cree: audit_u2_1765619048098 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:44:08] ALERTE CPU: u2 = 48.5%
+[2025-12-13 10:45:07] AgentMobile cree: audit_u2_1765619107380 | container=Container-1@10.0.0.2 | action=renice
+[2025-12-13 10:45:07] ALERTE CPU: u2 = 10.8%
+[2025-12-13 10:45:08] Serveur arrete
+[2025-12-13 10:46:35] Serveur demarre
+[2025-12-13 10:50:30] Serveur arrete
+[2025-12-13 10:51:39] Serveur demarre
+[2025-12-13 10:52:12] AgentMobile cree: audit_u2_1765619532607 | container=Container-1 | action=renice
+[2025-12-13 10:52:12] ALERTE CPU: u2 = 15.3%
+[2025-12-13 10:52:16] AUDIT REPORT: {"host":"u2","incident":"0a4d2246-3267-4503-86d9-e26912067313","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:52:12.940358", "cpu": {"percent": 3.8, "count": 6, "per_cpu": [3.2, 1.1, 9.4, 5.4, 1.1, 4.2]}, "memory": {"percent": 37.3, "total_mb": 9945.015625, "available_mb": 6237.8046875, "used_mb": 3707.2109375}, "network": {"bytes_sent": 5603, "bytes_recv": 11464, "packets_sent": 58, "packets_recv": 89}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:52:16] ACTION REPORT: INCIDENT:0a4d2246-3267-4503-86d9-e26912067313|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:52:16] Anomalies marquees RESOLVED: 1 lignes
+[2025-12-13 10:52:41] AgentMobile cree: audit_u2_1765619561518 | container=Container-1 | action=renice
+[2025-12-13 10:52:41] ALERTE CPU: u2 = 14.3%
+[2025-12-13 10:52:45] AUDIT REPORT: {"host":"u2","incident":"83cdcb2c-9b04-4fb7-a870-8577ae823932","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:52:41.657092", "cpu": {"percent": 15.1, "count": 6, "per_cpu": [4.1, 100.0, 9.9, 6.5, 2.0, 1.0]}, "memory": {"percent": 37.4, "total_mb": 9945.015625, "available_mb": 6223.58203125, "used_mb": 3721.43359375}, "network": {"bytes_sent": 8973, "bytes_recv": 16032, "packets_sent": 75, "packets_recv": 106}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:52:45] ACTION REPORT: INCIDENT:83cdcb2c-9b04-4fb7-a870-8577ae823932|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:52:45] Anomalies marquees RESOLVED: 2 lignes
+[2025-12-13 10:52:49] AgentMobile cree: audit_u2_1765619569445 | container=Container-1 | action=renice
+[2025-12-13 10:52:49] ALERTE CPU: u2 = 14.2%
+[2025-12-13 10:52:53] AUDIT REPORT: {"host":"u2","incident":"07b73290-2938-4845-8bdd-587b2d005368","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:52:49.869643", "cpu": {"percent": 24.2, "count": 6, "per_cpu": [2.0, 100.0, 5.5, 4.3, 5.2, 6.2]}, "memory": {"percent": 37.3, "total_mb": 9945.015625, "available_mb": 6236.04296875, "used_mb": 3708.97265625}, "network": {"bytes_sent": 12207, "bytes_recv": 19982, "packets_sent": 91, "packets_recv": 117}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:52:53] ACTION REPORT: INCIDENT:07b73290-2938-4845-8bdd-587b2d005368|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:52:53] Anomalies marquees RESOLVED: 3 lignes
+[2025-12-13 10:52:56] AgentMobile cree: audit_u2_1765619576978 | container=Container-1 | action=renice
+[2025-12-13 10:52:56] ALERTE CPU: u2 = 14.2%
+[2025-12-13 10:53:00] AUDIT REPORT: {"host":"u2","incident":"d1f7fce8-202a-42ad-84c4-a1398fd4ff25","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:52:57.125047", "cpu": {"percent": 12.6, "count": 6, "per_cpu": [1.0, 100.0, 3.2, 2.0, 0.0, 3.0]}, "memory": {"percent": 37.3, "total_mb": 9945.015625, "available_mb": 6235.265625, "used_mb": 3709.75}, "network": {"bytes_sent": 15442, "bytes_recv": 23932, "packets_sent": 107, "packets_recv": 128}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:53:00] ACTION REPORT: INCIDENT:d1f7fce8-202a-42ad-84c4-a1398fd4ff25|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:53:00] Anomalies marquees RESOLVED: 4 lignes
+[2025-12-13 10:53:04] AgentMobile cree: audit_u2_1765619584410 | container=Container-1 | action=renice
+[2025-12-13 10:53:04] ALERTE CPU: u2 = 13.8%
+[2025-12-13 10:53:07] AUDIT REPORT: {"host":"u2","incident":"0bfd3184-4a1d-403b-b6de-a2dbf137047e","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:53:04.573742", "cpu": {"percent": 14.1, "count": 6, "per_cpu": [1.0, 100.0, 3.2, 0.0, 0.0, 0.0]}, "memory": {"percent": 37.3, "total_mb": 9945.015625, "available_mb": 6235.78125, "used_mb": 3709.234375}, "network": {"bytes_sent": 18670, "bytes_recv": 27882, "packets_sent": 123, "packets_recv": 139}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:53:07] ACTION REPORT: INCIDENT:0bfd3184-4a1d-403b-b6de-a2dbf137047e|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:53:07] Anomalies marquees RESOLVED: 5 lignes
+[2025-12-13 10:53:11] AgentMobile cree: audit_u2_1765619591851 | container=Container-1 | action=renice
+[2025-12-13 10:53:11] ALERTE CPU: u2 = 12.6%
+[2025-12-13 10:53:15] AUDIT REPORT: {"host":"u2","incident":"7a857ea2-d8a2-4702-a686-20faae44a7a8","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:53:12.012482", "cpu": {"percent": 13.7, "count": 6, "per_cpu": [0.0, 100.0, 2.1, 0.0, 0.0, 0.0]}, "memory": {"percent": 37.3, "total_mb": 9945.015625, "available_mb": 6235.11328125, "used_mb": 3709.90234375}, "network": {"bytes_sent": 21901, "bytes_recv": 31832, "packets_sent": 139, "packets_recv": 150}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:53:15] ACTION REPORT: INCIDENT:7a857ea2-d8a2-4702-a686-20faae44a7a8|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:53:15] Anomalies marquees RESOLVED: 6 lignes
+[2025-12-13 10:53:19] AgentMobile cree: audit_u2_1765619599335 | container=Container-1 | action=renice
+[2025-12-13 10:53:19] ALERTE CPU: u2 = 12.8%
+[2025-12-13 10:53:22] AUDIT REPORT: {"host":"u2","incident":"47ebeb97-2fe7-4f3a-905f-97fddadf0279","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:53:19.479097", "cpu": {"percent": 13.3, "count": 6, "per_cpu": [0.0, 100.0, 4.2, 0.0, 0.0, 1.0]}, "memory": {"percent": 37.3, "total_mb": 9945.015625, "available_mb": 6234.4375, "used_mb": 3710.578125}, "network": {"bytes_sent": 25137, "bytes_recv": 35782, "packets_sent": 155, "packets_recv": 161}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:53:22] ACTION REPORT: INCIDENT:47ebeb97-2fe7-4f3a-905f-97fddadf0279|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:53:22] Anomalies marquees RESOLVED: 7 lignes
+[2025-12-13 10:53:26] AgentMobile cree: audit_u2_1765619606756 | container=Container-1 | action=renice
+[2025-12-13 10:53:26] ALERTE CPU: u2 = 12.8%
+[2025-12-13 10:53:31] AUDIT REPORT: {"host":"u2","incident":"045c5464-b9a8-4797-927a-98b470f75ef0","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:53:26.976973", "cpu": {"percent": 19.0, "count": 6, "per_cpu": [9.6, 100.0, 25.7, 12.8, 17.1, 15.2]}, "memory": {"percent": 37.4, "total_mb": 9945.015625, "available_mb": 6225.359375, "used_mb": 3719.65625}, "network": {"bytes_sent": 28437, "bytes_recv": 39872, "packets_sent": 172, "packets_recv": 174}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:53:31] ACTION REPORT: INCIDENT:045c5464-b9a8-4797-927a-98b470f75ef0|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:53:31] Anomalies marquees RESOLVED: 8 lignes
+[2025-12-13 10:53:35] AgentMobile cree: audit_u2_1765619615602 | container=Container-1 | action=renice
+[2025-12-13 10:53:35] ALERTE CPU: u2 = 15.7%
+[2025-12-13 10:53:39] AUDIT REPORT: {"host":"u2","incident":"e3b0c86a-696f-49a8-b026-fd2c009596d8","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:53:35.920376", "cpu": {"percent": 14.3, "count": 6, "per_cpu": [3.1, 100.0, 11.9, 2.2, 2.1, 1.0]}, "memory": {"percent": 37.4, "total_mb": 9945.015625, "available_mb": 6228.69140625, "used_mb": 3716.32421875}, "network": {"bytes_sent": 31672, "bytes_recv": 43929, "packets_sent": 188, "packets_recv": 186}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:53:39] ACTION REPORT: INCIDENT:e3b0c86a-696f-49a8-b026-fd2c009596d8|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:53:39] Anomalies marquees RESOLVED: 9 lignes
+[2025-12-13 10:53:42] AgentMobile cree: audit_u2_1765619622992 | container=Container-1 | action=renice
+[2025-12-13 10:53:42] ALERTE CPU: u2 = 18.3%
+[2025-12-13 10:53:46] AUDIT REPORT: {"host":"u2","incident":"4575c751-447a-4c8d-825c-3bbe57f55836","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:53:43.169705", "cpu": {"percent": 13.9, "count": 6, "per_cpu": [0.0, 100.0, 2.2, 1.0, 0.0, 0.0]}, "memory": {"percent": 37.4, "total_mb": 9945.015625, "available_mb": 6227.4765625, "used_mb": 3717.5390625}, "network": {"bytes_sent": 34909, "bytes_recv": 48019, "packets_sent": 204, "packets_recv": 199}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:53:46] ACTION REPORT: INCIDENT:4575c751-447a-4c8d-825c-3bbe57f55836|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:53:46] Anomalies marquees RESOLVED: 10 lignes
+[2025-12-13 10:53:50] AgentMobile cree: audit_u2_1765619630376 | container=Container-1 | action=renice
+[2025-12-13 10:53:50] ALERTE CPU: u2 = 34.8%
+[2025-12-13 10:53:53] AUDIT REPORT: {"host":"u2","incident":"ebb81a5b-da67-408e-a381-e072d43f306d","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:53:50.602258", "cpu": {"percent": 35.2, "count": 6, "per_cpu": [5.3, 100.0, 12.5, 7.5, 7.4, 5.3]}, "memory": {"percent": 37.5, "total_mb": 9945.015625, "available_mb": 6216.703125, "used_mb": 3728.3125}, "network": {"bytes_sent": 38143, "bytes_recv": 51969, "packets_sent": 220, "packets_recv": 210}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:53:53] ACTION REPORT: INCIDENT:ebb81a5b-da67-408e-a381-e072d43f306d|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:53:53] Anomalies marquees RESOLVED: 11 lignes
+[2025-12-13 10:53:57] AgentMobile cree: audit_u2_1765619637846 | container=Container-1 | action=renice
+[2025-12-13 10:53:57] ALERTE CPU: u2 = 19.3%
+[2025-12-13 10:54:01] AUDIT REPORT: {"host":"u2","incident":"e6622bc7-be51-4701-a453-9ae9082216a5","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:53:57.990069", "cpu": {"percent": 25.4, "count": 6, "per_cpu": [16.1, 19.5, 19.7, 22.4, 20.0, 14.6]}, "memory": {"percent": 37.5, "total_mb": 9945.015625, "available_mb": 6217.4375, "used_mb": 3727.578125}, "network": {"bytes_sent": 41374, "bytes_recv": 55919, "packets_sent": 236, "packets_recv": 221}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:54:01] ACTION REPORT: INCIDENT:e6622bc7-be51-4701-a453-9ae9082216a5|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:54:01] Anomalies marquees RESOLVED: 12 lignes
+[2025-12-13 10:58:08] AgentMobile cree: audit_u2_1765619888122 | container=Container-1 | action=renice
+[2025-12-13 10:58:08] ALERTE CPU: u2 = 13.8%
+[2025-12-13 10:58:11] AUDIT REPORT: {"host":"u2","incident":"21196009-242f-4301-be77-2a241b0f7407","container":"Container-1","metrics":{"timestamp": "2025-12-13T10:58:08.288730", "cpu": {"percent": 5.1, "count": 6, "per_cpu": [10.5, 4.4, 13.3, 9.1, 9.8, 6.5]}, "memory": {"percent": 37.5, "total_mb": 9945.015625, "available_mb": 6213.16015625, "used_mb": 3731.85546875}, "network": {"bytes_sent": 45390, "bytes_recv": 60968, "packets_sent": 265, "packets_recv": 249}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 10:58:11] ACTION REPORT: INCIDENT:21196009-242f-4301-be77-2a241b0f7407|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 10:58:11] Anomalies marquees RESOLVED: 1 lignes
+[2025-12-13 10:58:36] AgentMobile cree: audit_u2_1765619916705 | container=Container-1 | action=renice
+[2025-12-13 10:58:36] ALERTE CPU: u2 = 15.6%
+[2025-12-13 10:59:10] Serveur arrete
+[2025-12-13 11:09:28] Serveur demarre
+[2025-12-13 11:09:57] AgentMobile cree: audit_u2_1765620597948 | container=Container-1 | action=renice
+[2025-12-13 11:09:57] ALERTE CPU: u2 = 51.6%
+[2025-12-13 11:10:01] AUDIT REPORT: {"host":"u2","incident":"dcdd1846-7bc3-47c0-bc8d-ebd2a7a9e048","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:09:58.213373", "cpu": {"percent": 34.5, "count": 6, "per_cpu": [13.5, 14.8, 12.2, 14.9, 12.0, 10.3]}, "memory": {"percent": 37.9, "total_mb": 9945.015625, "available_mb": 6180.58984375, "used_mb": 3764.42578125}, "network": {"bytes_sent": 5877, "bytes_recv": 13012, "packets_sent": 62, "packets_recv": 109}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:10:01] ACTION REPORT: INCIDENT:dcdd1846-7bc3-47c0-bc8d-ebd2a7a9e048|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:10:01] Anomalies marquees RESOLVED: 1 lignes
+[2025-12-13 11:10:05] AgentMobile cree: audit_u2_1765620605203 | container=Container-1 | action=renice
+[2025-12-13 11:10:05] ALERTE CPU: u2 = 56.6%
+[2025-12-13 11:10:08] AUDIT REPORT: {"host":"u2","incident":"26d1527a-a53f-4eb6-9134-73ec2bb3c20c","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:10:05.348302", "cpu": {"percent": 60.7, "count": 6, "per_cpu": [44.6, 33.3, 36.4, 38.4, 41.6, 37.8]}, "memory": {"percent": 37.9, "total_mb": 9945.015625, "available_mb": 6177.203125, "used_mb": 3767.8125}, "network": {"bytes_sent": 9187, "bytes_recv": 17193, "packets_sent": 78, "packets_recv": 121}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:10:08] ACTION REPORT: INCIDENT:26d1527a-a53f-4eb6-9134-73ec2bb3c20c|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:10:08] Anomalies marquees RESOLVED: 2 lignes
+[2025-12-13 11:10:12] AgentMobile cree: audit_u2_1765620612515 | container=Container-1 | action=renice
+[2025-12-13 11:10:12] ALERTE CPU: u2 = 18.1%
+[2025-12-13 11:10:15] AUDIT REPORT: {"host":"u2","incident":"8d53c2e8-69f7-4d07-a929-9f3774b0f783","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:10:12.661349", "cpu": {"percent": 13.1, "count": 6, "per_cpu": [31.8, 29.3, 32.9, 36.6, 31.7, 27.5]}, "memory": {"percent": 37.9, "total_mb": 9945.015625, "available_mb": 6174.72265625, "used_mb": 3770.29296875}, "network": {"bytes_sent": 12419, "bytes_recv": 21269, "packets_sent": 94, "packets_recv": 135}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:10:15] ACTION REPORT: INCIDENT:8d53c2e8-69f7-4d07-a929-9f3774b0f783|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:10:15] Anomalies marquees RESOLVED: 3 lignes
+[2025-12-13 11:10:19] AgentMobile cree: audit_u2_1765620619686 | container=Container-1 | action=renice
+[2025-12-13 11:10:19] ALERTE CPU: u2 = 40.6%
+[2025-12-13 11:10:22] AUDIT REPORT: {"host":"u2","incident":"944c70fb-9030-4ade-860b-415ca65a921f","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:10:19.793130", "cpu": {"percent": 32.8, "count": 6, "per_cpu": [24.4, 27.4, 30.9, 24.4, 28.9, 24.7]}, "memory": {"percent": 38.0, "total_mb": 9945.015625, "available_mb": 6164.64453125, "used_mb": 3780.37109375}, "network": {"bytes_sent": 15658, "bytes_recv": 25219, "packets_sent": 110, "packets_recv": 146}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:10:22] ACTION REPORT: INCIDENT:944c70fb-9030-4ade-860b-415ca65a921f|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:10:22] Anomalies marquees RESOLVED: 4 lignes
+[2025-12-13 11:10:34] AgentMobile cree: audit_u2_1765620634083 | container=Container-1 | action=renice
+[2025-12-13 11:10:34] ALERTE CPU: u2 = 16.0%
+[2025-12-13 11:10:37] AUDIT REPORT: {"host":"u2","incident":"56196781-36df-470f-b408-8b4bcd32f2d0","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:10:34.204834", "cpu": {"percent": 9.8, "count": 6, "per_cpu": [23.5, 17.1, 29.6, 24.7, 19.5, 23.3]}, "memory": {"percent": 38.0, "total_mb": 9945.015625, "available_mb": 6164.91015625, "used_mb": 3780.10546875}, "network": {"bytes_sent": 18898, "bytes_recv": 29295, "packets_sent": 126, "packets_recv": 160}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:10:37] ACTION REPORT: INCIDENT:56196781-36df-470f-b408-8b4bcd32f2d0|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:10:37] Anomalies marquees RESOLVED: 5 lignes
+[2025-12-13 11:10:41] AgentMobile cree: audit_u2_1765620641435 | container=Container-1 | action=renice
+[2025-12-13 11:10:41] ALERTE CPU: u2 = 13.9%
+[2025-12-13 11:10:44] AUDIT REPORT: {"host":"u2","incident":"d5b5d4c3-580a-417b-975a-2684800c1e4f","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:10:41.563859", "cpu": {"percent": 15.2, "count": 6, "per_cpu": [2.1, 100.0, 7.6, 4.2, 4.2, 2.1]}, "memory": {"percent": 37.9, "total_mb": 9945.015625, "available_mb": 6174.51171875, "used_mb": 3770.50390625}, "network": {"bytes_sent": 22137, "bytes_recv": 33245, "packets_sent": 142, "packets_recv": 171}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:10:44] ACTION REPORT: INCIDENT:d5b5d4c3-580a-417b-975a-2684800c1e4f|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:10:44] Anomalies marquees RESOLVED: 6 lignes
+[2025-12-13 11:10:48] AgentMobile cree: audit_u2_1765620648726 | container=Container-1 | action=renice
+[2025-12-13 11:10:48] ALERTE CPU: u2 = 27.0%
+[2025-12-13 11:10:52] AUDIT REPORT: {"host":"u2","incident":"42cc87f1-32b5-4ed9-80d3-f65490fcb0c2","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:10:48.854471", "cpu": {"percent": 32.2, "count": 6, "per_cpu": [100.0, 100.0, 15.7, 8.9, 16.5, 9.8]}, "memory": {"percent": 38.0, "total_mb": 9945.015625, "available_mb": 6164.4296875, "used_mb": 3780.5859375}, "network": {"bytes_sent": 25373, "bytes_recv": 37195, "packets_sent": 158, "packets_recv": 182}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:10:52] ACTION REPORT: INCIDENT:42cc87f1-32b5-4ed9-80d3-f65490fcb0c2|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:10:52] Anomalies marquees RESOLVED: 7 lignes
+[2025-12-13 11:10:56] AgentMobile cree: audit_u2_1765620656052 | container=Container-1 | action=renice
+[2025-12-13 11:10:56] ALERTE CPU: u2 = 36.6%
+[2025-12-13 11:10:59] AUDIT REPORT: {"host":"u2","incident":"5a47bbc8-233d-45d2-a566-cc2fa8c499fa","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:10:56.182012", "cpu": {"percent": 34.5, "count": 6, "per_cpu": [100.0, 100.0, 20.7, 11.0, 11.8, 10.8]}, "memory": {"percent": 38.0, "total_mb": 9945.015625, "available_mb": 6170.1171875, "used_mb": 3774.8984375}, "network": {"bytes_sent": 28611, "bytes_recv": 41145, "packets_sent": 174, "packets_recv": 193}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:10:59] ACTION REPORT: INCIDENT:5a47bbc8-233d-45d2-a566-cc2fa8c499fa|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:10:59] Anomalies marquees RESOLVED: 8 lignes
+[2025-12-13 11:11:03] AgentMobile cree: audit_u2_1765620663376 | container=Container-1 | action=renice
+[2025-12-13 11:11:03] ALERTE CPU: u2 = 55.5%
+[2025-12-13 11:11:06] AUDIT REPORT: {"host":"u2","incident":"8803c5f7-b5c9-45eb-9cb7-c21352bd0f15","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:11:03.515265", "cpu": {"percent": 35.8, "count": 6, "per_cpu": [100.0, 100.0, 41.7, 37.6, 36.8, 29.4]}, "memory": {"percent": 38.0, "total_mb": 9945.015625, "available_mb": 6164.32421875, "used_mb": 3780.69140625}, "network": {"bytes_sent": 31851, "bytes_recv": 45095, "packets_sent": 190, "packets_recv": 204}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:11:06] ACTION REPORT: INCIDENT:8803c5f7-b5c9-45eb-9cb7-c21352bd0f15|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:11:06] Anomalies marquees RESOLVED: 9 lignes
+[2025-12-13 11:11:10] AgentMobile cree: audit_u2_1765620670837 | container=Container-1 | action=renice
+[2025-12-13 11:11:10] ALERTE CPU: u2 = 51.2%
+[2025-12-13 11:11:14] AUDIT REPORT: {"host":"u2","incident":"b2ab4736-27c8-49dc-afe1-c89855ebb822","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:11:11.026059", "cpu": {"percent": 93.0, "count": 6, "per_cpu": [100.0, 100.0, 100.0, 81.6, 82.9, 77.3]}, "memory": {"percent": 38.1, "total_mb": 9945.015625, "available_mb": 6154.91796875, "used_mb": 3790.09765625}, "network": {"bytes_sent": 35093, "bytes_recv": 49045, "packets_sent": 206, "packets_recv": 215}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:11:14] ACTION REPORT: INCIDENT:b2ab4736-27c8-49dc-afe1-c89855ebb822|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:11:14] Anomalies marquees RESOLVED: 10 lignes
+[2025-12-13 11:11:18] AgentMobile cree: audit_u2_1765620678353 | container=Container-1 | action=renice
+[2025-12-13 11:11:18] ALERTE CPU: u2 = 62.6%
+[2025-12-13 11:11:21] AUDIT REPORT: {"host":"u2","incident":"18c01afc-a5cc-4bf3-b9b7-0359bb93d366","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:11:18.493750", "cpu": {"percent": 46.1, "count": 6, "per_cpu": [100.0, 100.0, 100.0, 0.0, 2.1, 1.0]}, "memory": {"percent": 38.0, "total_mb": 9945.015625, "available_mb": 6168.2421875, "used_mb": 3776.7734375}, "network": {"bytes_sent": 38336, "bytes_recv": 52995, "packets_sent": 222, "packets_recv": 226}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:11:21] ACTION REPORT: INCIDENT:18c01afc-a5cc-4bf3-b9b7-0359bb93d366|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:11:21] Anomalies marquees RESOLVED: 11 lignes
+[2025-12-13 11:11:25] AgentMobile cree: audit_u2_1765620685790 | container=Container-1 | action=renice
+[2025-12-13 11:11:25] ALERTE CPU: u2 = 42.4%
+[2025-12-13 11:11:29] AUDIT REPORT: {"host":"u2","incident":"0204947f-22c8-4c81-a8d2-d73e5c5a9c84","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:11:25.946441", "cpu": {"percent": 46.2, "count": 6, "per_cpu": [100.0, 100.0, 100.0, 1.0, 2.1, 0.0]}, "memory": {"percent": 38.0, "total_mb": 9945.015625, "available_mb": 6163.17578125, "used_mb": 3781.83984375}, "network": {"bytes_sent": 41574, "bytes_recv": 56945, "packets_sent": 238, "packets_recv": 237}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:11:29] ACTION REPORT: INCIDENT:0204947f-22c8-4c81-a8d2-d73e5c5a9c84|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:11:29] Anomalies marquees RESOLVED: 12 lignes
+[2025-12-13 11:11:33] AgentMobile cree: audit_u2_1765620693228 | container=Container-1 | action=renice
+[2025-12-13 11:11:33] ALERTE CPU: u2 = 50.7%
+[2025-12-13 11:11:36] AUDIT REPORT: {"host":"u2","incident":"23c7c5d5-de67-4e0d-bbf5-b41b980a0c01","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:11:33.411258", "cpu": {"percent": 42.7, "count": 6, "per_cpu": [100.0, 100.0, 100.0, 0.0, 3.1, 0.0]}, "memory": {"percent": 37.9, "total_mb": 9945.015625, "available_mb": 6175.9765625, "used_mb": 3769.0390625}, "network": {"bytes_sent": 44814, "bytes_recv": 60895, "packets_sent": 254, "packets_recv": 248}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:11:36] ACTION REPORT: INCIDENT:23c7c5d5-de67-4e0d-bbf5-b41b980a0c01|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:11:36] Anomalies marquees RESOLVED: 13 lignes
+[2025-12-13 11:11:40] AgentMobile cree: audit_u2_1765620700603 | container=Container-1 | action=renice
+[2025-12-13 11:11:40] ALERTE CPU: u2 = 47.2%
+[2025-12-13 11:11:43] AUDIT REPORT: {"host":"u2","incident":"1771b430-6fb9-40ed-8163-ede475d7bae6","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:11:40.739563", "cpu": {"percent": 30.3, "count": 6, "per_cpu": [100.0, 11.6, 100.0, 19.1, 23.6, 15.7]}, "memory": {"percent": 38.0, "total_mb": 9945.015625, "available_mb": 6162.78515625, "used_mb": 3782.23046875}, "network": {"bytes_sent": 48052, "bytes_recv": 64845, "packets_sent": 270, "packets_recv": 259}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:11:43] ACTION REPORT: INCIDENT:1771b430-6fb9-40ed-8163-ede475d7bae6|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:11:43] Anomalies marquees RESOLVED: 14 lignes
+[2025-12-13 11:11:47] AgentMobile cree: audit_u2_1765620707837 | container=Container-1 | action=renice
+[2025-12-13 11:11:47] ALERTE CPU: u2 = 29.8%
+[2025-12-13 11:11:51] AUDIT REPORT: {"host":"u2","incident":"63553dcd-183b-46f5-ac7a-1cdab9711d70","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:11:47.966160", "cpu": {"percent": 19.6, "count": 6, "per_cpu": [0.0, 0.0, 100.0, 0.0, 0.0, 0.0]}, "memory": {"percent": 38.0, "total_mb": 9945.015625, "available_mb": 6167.72265625, "used_mb": 3777.29296875}, "network": {"bytes_sent": 51294, "bytes_recv": 68795, "packets_sent": 286, "packets_recv": 270}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:11:51] ACTION REPORT: INCIDENT:63553dcd-183b-46f5-ac7a-1cdab9711d70|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:11:51] Anomalies marquees RESOLVED: 15 lignes
+[2025-12-13 11:11:55] AgentMobile cree: audit_u2_1765620715128 | container=Container-1 | action=renice
+[2025-12-13 11:11:55] ALERTE CPU: u2 = 23.0%
+[2025-12-13 11:11:58] AUDIT REPORT: {"host":"u2","incident":"03fa2cd3-6777-4715-b7aa-615bc53561a5","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:11:55.298221", "cpu": {"percent": 39.4, "count": 6, "per_cpu": [40.0, 36.3, 100.0, 41.0, 38.3, 38.0]}, "memory": {"percent": 38.0, "total_mb": 9945.015625, "available_mb": 6162.85546875, "used_mb": 3782.16015625}, "network": {"bytes_sent": 54530, "bytes_recv": 72745, "packets_sent": 302, "packets_recv": 281}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:11:58] ACTION REPORT: INCIDENT:03fa2cd3-6777-4715-b7aa-615bc53561a5|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:11:58] Anomalies marquees RESOLVED: 15 lignes
+[2025-12-13 11:12:02] AgentMobile cree: audit_u2_1765620722570 | container=Container-1 | action=renice
+[2025-12-13 11:12:02] ALERTE CPU: u2 = 14.6%
+[2025-12-13 11:12:06] AUDIT REPORT: {"host":"u2","incident":"51266fa1-07d4-462b-8f01-d195eb719ea6","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:12:02.721905", "cpu": {"percent": 13.2, "count": 6, "per_cpu": [1.0, 2.1, 100.0, 1.1, 5.5, 0.0]}, "memory": {"percent": 38.1, "total_mb": 9945.015625, "available_mb": 6154.078125, "used_mb": 3790.9375}, "network": {"bytes_sent": 57771, "bytes_recv": 76695, "packets_sent": 318, "packets_recv": 292}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:12:06] ACTION REPORT: INCIDENT:51266fa1-07d4-462b-8f01-d195eb719ea6|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:12:06] Anomalies marquees RESOLVED: 15 lignes
+[2025-12-13 11:12:10] AgentMobile cree: audit_u2_1765620730099 | container=Container-1 | action=renice
+[2025-12-13 11:12:10] ALERTE CPU: u2 = 12.5%
+[2025-12-13 11:12:13] AUDIT REPORT: {"host":"u2","incident":"76968f4c-9e48-475a-8208-46ae1151297e","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:12:10.316097", "cpu": {"percent": 2.0, "count": 6, "per_cpu": [8.8, 17.2, 26.2, 7.2, 13.5, 11.1]}, "memory": {"percent": 38.2, "total_mb": 9945.015625, "available_mb": 6144.265625, "used_mb": 3800.75}, "network": {"bytes_sent": 61001, "bytes_recv": 80645, "packets_sent": 334, "packets_recv": 303}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:12:13] ACTION REPORT: INCIDENT:76968f4c-9e48-475a-8208-46ae1151297e|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:12:13] Anomalies marquees RESOLVED: 15 lignes
+[2025-12-13 11:14:36] AgentMobile cree: audit_u2_1765620876850 | container=Container-1 | action=renice
+[2025-12-13 11:14:36] ALERTE CPU: u2 = 26.4%
+[2025-12-13 11:14:40] AUDIT REPORT: {"host":"u2","incident":"d5c6b039-2dda-4605-8750-e282bc164895","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:14:37.002968", "cpu": {"percent": 7.5, "count": 6, "per_cpu": [6.2, 2.1, 8.3, 6.7, 6.5, 5.3]}, "memory": {"percent": 39.0, "total_mb": 9945.015625, "available_mb": 6070.19921875, "used_mb": 3874.81640625}, "network": {"bytes_sent": 64454, "bytes_recv": 84951, "packets_sent": 354, "packets_recv": 320}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:14:40] ACTION REPORT: INCIDENT:d5c6b039-2dda-4605-8750-e282bc164895|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:14:40] Anomalies marquees RESOLVED: 1 lignes
+[2025-12-13 11:14:44] AgentMobile cree: audit_u2_1765620884304 | container=Container-1 | action=renice
+[2025-12-13 11:14:44] ALERTE CPU: u2 = 61.5%
+[2025-12-13 11:14:48] AUDIT REPORT: {"host":"u2","incident":"e941a0f5-6523-43d1-aa47-c5c1729f8843","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:14:44.656924", "cpu": {"percent": 42.9, "count": 6, "per_cpu": [100.0, 1.1, 12.5, 4.4, 2.2, 7.7]}, "memory": {"percent": 39.3, "total_mb": 9945.015625, "available_mb": 6037.05078125, "used_mb": 3907.96484375}, "network": {"bytes_sent": 67687, "bytes_recv": 88901, "packets_sent": 370, "packets_recv": 331}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:14:48] ACTION REPORT: INCIDENT:e941a0f5-6523-43d1-aa47-c5c1729f8843|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:14:48] Anomalies marquees RESOLVED: 2 lignes
+[2025-12-13 11:14:51] AgentMobile cree: audit_u2_1765620891461 | container=Container-1 | action=renice
+[2025-12-13 11:14:51] ALERTE CPU: u2 = 12.5%
+[2025-12-13 11:14:55] AUDIT REPORT: {"host":"u2","incident":"37e175c0-4a54-44bf-9b0f-94841917363d","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:14:51.565437", "cpu": {"percent": 31.4, "count": 6, "per_cpu": [54.3, 60.3, 67.5, 57.3, 81.3, 67.1]}, "memory": {"percent": 39.8, "total_mb": 9945.015625, "available_mb": 5986.84765625, "used_mb": 3958.16796875}, "network": {"bytes_sent": 70924, "bytes_recv": 92851, "packets_sent": 386, "packets_recv": 342}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:14:55] ACTION REPORT: INCIDENT:37e175c0-4a54-44bf-9b0f-94841917363d|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:14:55] Anomalies marquees RESOLVED: 3 lignes
+[2025-12-13 11:14:58] AgentMobile cree: audit_u2_1765620898728 | container=Container-1 | action=renice
+[2025-12-13 11:14:58] ALERTE CPU: u2 = 19.1%
+[2025-12-13 11:15:02] AUDIT REPORT: {"host":"u2","incident":"23540e59-f0eb-4a17-beab-510bf6e9da23","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:14:58.862817", "cpu": {"percent": 33.9, "count": 6, "per_cpu": [56.1, 60.9, 80.3, 67.2, 59.1, 57.1]}, "memory": {"percent": 39.3, "total_mb": 9945.015625, "available_mb": 6033.04296875, "used_mb": 3911.97265625}, "network": {"bytes_sent": 74164, "bytes_recv": 96801, "packets_sent": 402, "packets_recv": 353}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:15:02] ACTION REPORT: INCIDENT:23540e59-f0eb-4a17-beab-510bf6e9da23|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:15:02] Anomalies marquees RESOLVED: 4 lignes
+[2025-12-13 11:15:07] AgentMobile cree: audit_u2_1765620907080 | container=Container-1 | action=renice
+[2025-12-13 11:15:07] ALERTE CPU: u2 = 78.5%
+[2025-12-13 11:15:10] AUDIT REPORT: {"host":"u2","incident":"430c8555-afee-4d6c-b032-3c2bc66244b7","container":"Container-1","metrics":{"timestamp": "2025-12-13T11:15:07.210975", "cpu": {"percent": 51.5, "count": 6, "per_cpu": [61.5, 67.5, 83.5, 64.5, 63.3, 52.1]}, "memory": {"percent": 38.8, "total_mb": 9945.015625, "available_mb": 6084.51953125, "used_mb": 3860.49609375}, "network": {"bytes_sent": 77474, "bytes_recv": 100751, "packets_sent": 419, "packets_recv": 364}},"bandwidth":{"tx_mbps": 0.0, "rx_mbps": 0.0, "total_mbps": 0.0},"processes":[]}
+[2025-12-13 11:15:10] ACTION REPORT: INCIDENT:430c8555-afee-4d6c-b032-3c2bc66244b7|HOST:u2|ACTION:renice|RESULT:NO_PID_FOUND
+[2025-12-13 11:15:10] Anomalies marquees RESOLVED: 5 lignes
+[2025-12-13 11:15:14] AgentMobile cree: audit_u2_1765620914325 | container=Container-1 | action=renice

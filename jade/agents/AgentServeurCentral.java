@@ -1,6 +1,7 @@
 import jade.core.Agent;
 import jade.core.behaviours.CyclicBehaviour;
 import jade.lang.acl.ACLMessage;
+import jade.core.AID;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -14,13 +15,11 @@ import java.util.Iterator;
 import java.util.Collections;
 import java.util.UUID;
 
-import jade.lang.acl.ACLMessage;
-import jade.core.AID;
-
 /**
  * Agent Serveur Central
  * Reçoit les alertes des agents locaux
- * Stocke dans la base de données
+ * Agrège les incidents
+ * Dispatche les agents mobiles
  */
 public class AgentServeurCentral extends Agent {
     
@@ -30,21 +29,9 @@ public class AgentServeurCentral extends Agent {
     
     // Aggregation / incident detection
     private final List<Alert> recentAlerts = Collections.synchronizedList(new ArrayList<Alert>());
-    private int windowSeconds = 60; // fenêtre d'agrégation
-    private int thresholdCollective = 3; // si >= 3 hosts alors collectif (configurable)
+    private int windowSeconds = 60;
+    private int thresholdCollective = 3;
     
-    protected void setup() {
-        System.out.println("[SERVER] Agent Serveur Central démarré");
-        
-        // Connexion base de données
-        connecterDB();
-        
-        // Comportement: écouter les messages
-        addBehaviour(new ReceptionAlerteBehaviour());
-        
-        logMessage("Serveur démarré");
-    }
-
     /**
      * Représentation interne d'une alerte pour agrégation
      */
@@ -62,13 +49,20 @@ public class AgentServeurCentral extends Agent {
         }
     }
     
+    protected void setup() {
+        System.out.println("[SERVER] Agent Serveur Central demarre");
+        connecterDB();
+        addBehaviour(new ReceptionAlerteBehaviour());
+        logMessage("Serveur demarre");
+    }
+    
     protected void takeDown() {
         try {
             if (dbConnection != null) dbConnection.close();
         } catch (SQLException e) {
             System.err.println("[SERVER] Erreur fermeture DB: " + e.getMessage());
         }
-        logMessage("Serveur arrêté");
+        logMessage("Serveur arrete");
     }
     
     /**
@@ -80,13 +74,11 @@ public class AgentServeurCentral extends Agent {
             ACLMessage msg = receive();
             
             if (msg != null) {
-                // Message reçu
                 String content = msg.getContent();
                 String convId = msg.getConversationId();
                 
-                System.out.println("[SERVER] Alerte reçue: " + convId + " - " + content);
+                System.out.println("[SERVER] Message recu: " + convId);
                 
-                // Parser le message
                 try {
                     if (convId.equals("anomalie-cpu")) {
                         traiterAnomalieCPU(content);
@@ -96,151 +88,36 @@ public class AgentServeurCentral extends Agent {
                         traiterAnomalieBW(content);
                     } else if (convId.equals("audit-report")) {
                         traiterAuditReport(content);
+                    } else if (convId.equals("action-report")) {
+                        traiterActionReport(content);
                     }
                 } catch (Exception e) {
                     System.err.println("[SERVER] Erreur traitement: " + e.getMessage());
+                    e.printStackTrace();
                 }
                 
             } else {
-                // Pas de message, bloquer jusqu'au prochain
                 block();
             }
         }
     }
 
     /**
-     * Ajouter une alerte en mémoire et évaluer l'incident
-     */
-    private void addRecentAlert(String type, String host, float value) {
-        long now = System.currentTimeMillis();
-        recentAlerts.add(new Alert(host, type, value, now));
-        pruneOldAlerts();
-        evaluateAlerts(type);
-    }
-
-    private void pruneOldAlerts() {
-        long cutoff = System.currentTimeMillis() - (windowSeconds * 1000L);
-        synchronized(recentAlerts) {
-            Iterator<Alert> it = recentAlerts.iterator();
-            while (it.hasNext()) {
-                Alert a = it.next();
-                if (a.timestamp < cutoff) it.remove();
-            }
-        }
-    }
-
-    private void evaluateAlerts(String type) {
-        // Collect unique hosts reporting this type in window
-        List<String> hosts = new ArrayList<String>();
-        synchronized(recentAlerts) {
-            for (Alert a : recentAlerts) {
-                if (a.type.equals(type) && !hosts.contains(a.host)) {
-                    hosts.add(a.host);
-                }
-            }
-        }
-
-        int uniqueHosts = hosts.size();
-        System.out.println("[SERVER] Aggregation: type=" + type + " hosts_in_window=" + uniqueHosts);
-
-        if (uniqueHosts >= thresholdCollective) {
-            // Collective incident
-            String incidentId = UUID.randomUUID().toString();
-            logMessage("INCIDENT COLLECTIF detected: " + type + " hosts=" + uniqueHosts + " incidentId=" + incidentId);
-            System.out.println("[SERVER] INCIDENT COLLECTIF: dispatching kill agents (incidentId=" + incidentId + ")");
-            // Dispatch kill agents to all hosts involved
-            for (String host : hosts) {
-                sendAuditRequest(host, incidentId, type, "kill");
-            }
-        } else {
-            // Individual or small-scale: dispatch audit agents to hosts with gentle corrective actions
-            for (String host : hosts) {
-                String incidentId = UUID.randomUUID().toString();
-                // Decide action based on type: CPU/MEM -> renice, BW -> throttle
-                String action = "renice";
-                if (type.equalsIgnoreCase("BW") || type.equalsIgnoreCase("bandwidth")) action = "throttle";
-                sendAuditRequest(host, incidentId, type, action);
-            }
-        }
-    }
-
-    private void sendAuditRequest(String host, String incidentId, String type, String action) {
-        try {
-            // Create a mobile audit agent locally and instruct it to move to the target container
-            Object[] args = new Object[] { host, incidentId, host, action };
-            jade.wrapper.ContainerController cc = getContainerController();
-            String agentName = "audit_" + host + "_" + incidentId.substring(0, 6);
-            jade.wrapper.AgentController ac = cc.createNewAgent(agentName, "AgentAuditMobile", args);
-            ac.start();
-            logMessage("Created AgentAuditMobile " + agentName + " for host " + host + " incident=" + incidentId + " type=" + type + " action=" + action);
-            System.out.println("[SERVER] AgentAuditMobile created: " + agentName + " to audit " + host + " action=" + action);
-        } catch (Exception e) {
-            System.err.println("[SERVER] Erreur creation AgentAuditMobile: " + e.getMessage());
-        }
-    }
-
-    private void traiterAuditReport(String content) {
-        // Log the report and persist in DB
-        logMessage("AUDIT REPORT RECEIVED: " + content);
-        System.out.println("[SERVER] Audit report: " + content);
-
-        if (dbConnection != null) {
-            try {
-                String sql = "INSERT INTO audits (incident_id, host, report) VALUES (?, ?, ?)";
-                PreparedStatement stmt = dbConnection.prepareStatement(sql);
-                // Try to extract incident and host from content simple way
-                String incident = "";
-                String host = "";
-                try {
-                    if (content.contains("\"incident\":")) {
-                        int idx = content.indexOf("\"incident\":");
-                        int start = content.indexOf('"', idx + 11) + 1;
-                        int end = content.indexOf('"', start);
-                        incident = content.substring(start, end);
-                    }
-                    if (content.contains("\"host\":")) {
-                        int idx = content.indexOf("\"host\":");
-                        int start = content.indexOf('"', idx + 7) + 1;
-                        int end = content.indexOf('"', start);
-                        host = content.substring(start, end);
-                    }
-                } catch (Exception ex) {
-                    // ignore parse errors
-                }
-
-                stmt.setString(1, incident);
-                stmt.setString(2, host);
-                stmt.setString(3, content);
-                stmt.executeUpdate();
-                stmt.close();
-            } catch (SQLException e) {
-                System.err.println("[SERVER] Erreur INSERT audit: " + e.getMessage());
-            }
-        }
-    }
-    
-    /**
      * Traiter alerte CPU
      */
     private void traiterAnomalieCPU(String content) {
         try {
-            // Parser: HOST:u2|TYPE:CPU|VALUE:95.2|THRESHOLD:80.0|PROCESSES:...
             String[] parts = content.split("\\|");
             String host = parts[0].split(":")[1];
             String type = parts[1].split(":")[1];
             float value = Float.parseFloat(parts[2].split(":")[1]);
             String processes = parts.length > 4 ? parts[4].split(":", 2)[1] : "N/A";
             
-            // Insérer dans BD
             insererAnomalie(host, type, value, 0, 0, processes);
+            addRecentAlert(type, host, value);
             
-            System.out.println("[SERVER] Anomalie enregistrée: " + host + " CPU=" + value + "%");
-            logMessage("ALERTE: " + host + " CPU=" + value + "%");
-            
-            // Décision: Si CPU > 90, créer agent mobile (TODO prochaine étape)
-            if (value > 90.0) {
-                System.out.println("[SERVER] CPU critique! Agent mobile nécessaire (TODO)");
-            }
+            System.out.println("[SERVER] Anomalie CPU: " + host + " = " + value + "%");
+            logMessage("ALERTE CPU: " + host + " = " + value + "%");
             
         } catch (Exception e) {
             System.err.println("[SERVER] Erreur parsing CPU: " + e.getMessage());
@@ -258,9 +135,10 @@ public class AgentServeurCentral extends Agent {
             float value = Float.parseFloat(parts[2].split(":")[1]);
             
             insererAnomalie(host, type, 0, value, 0, "N/A");
+            addRecentAlert(type, host, value);
             
-            System.out.println("[SERVER] Anomalie enregistrée: " + host + " MEM=" + value + "%");
-            logMessage("ALERTE: " + host + " MEM=" + value + "%");
+            System.out.println("[SERVER] Anomalie MEM: " + host + " = " + value + "%");
+            logMessage("ALERTE MEM: " + host + " = " + value + "%");
             
         } catch (Exception e) {
             System.err.println("[SERVER] Erreur parsing MEM: " + e.getMessage());
@@ -272,21 +150,16 @@ public class AgentServeurCentral extends Agent {
      */
     private void traiterAnomalieBW(String content) {
         try {
-            // Parser: HOST:u2|TYPE:BW|VALUE:7.50|THRESHOLD_PERCENT:60.0|LINK_CAP_Mbps:10.0
             String[] parts = content.split("\\|");
             String host = parts[0].split(":")[1];
             String type = parts[1].split(":")[1];
             float value = Float.parseFloat(parts[2].split(":")[1]);
 
             insererAnomalie(host, type, 0, 0, value, "N/A");
+            addRecentAlert(type, host, value);
 
-            System.out.println("[SERVER] Anomalie enregistrée: " + host + " BW=" + value + " Mbps");
-            logMessage("ALERTE: " + host + " BW=" + value + " Mbps");
-
-            // Décision: si BW critique
-            if (value > 0.9 *  linkCapacityEstimate()) {
-                System.out.println("[SERVER] Bande passante critique! (TODO agent mobile)");
-            }
+            System.out.println("[SERVER] Anomalie BW: " + host + " = " + value + " Mbps");
+            logMessage("ALERTE BW: " + host + " = " + value + " Mbps");
 
         } catch (Exception e) {
             System.err.println("[SERVER] Erreur parsing BW: " + e.getMessage());
@@ -294,12 +167,166 @@ public class AgentServeurCentral extends Agent {
     }
 
     /**
-     * Estimation de la capacité de lien par défaut (si non connue)
-     * Ici on retourne 10.0 Mbps par défaut. Peut être amélioré.
+     * Traiter rapport d'audit
      */
-    private float linkCapacityEstimate() {
-        return 10.0f;
+    private void traiterAuditReport(String content) {
+        logMessage("AUDIT REPORT: " + content);
+        System.out.println("[SERVER] Audit recu");
+
+        if (dbConnection != null) {
+            try {
+                String incident = "";
+                String host = "";
+                
+                if (content.contains("\"incident\":")) {
+                    int idx = content.indexOf("\"incident\":");
+                    int start = content.indexOf('"', idx + 11) + 1;
+                    int end = content.indexOf('"', start);
+                    if (end > start) incident = content.substring(start, end);
+                }
+                
+                if (content.contains("\"host\":")) {
+                    int idx = content.indexOf("\"host\":");
+                    int start = content.indexOf('"', idx + 7) + 1;
+                    int end = content.indexOf('"', start);
+                    if (end > start) host = content.substring(start, end);
+                }
+
+                String sql = "INSERT INTO audits (incident_id, host, report) VALUES (?, ?, ?)";
+                PreparedStatement stmt = dbConnection.prepareStatement(sql);
+                stmt.setString(1, incident);
+                stmt.setString(2, host);
+                stmt.setString(3, content);
+                stmt.executeUpdate();
+                stmt.close();
+                
+                System.out.println("[SERVER] Audit persiste en BD: " + host);
+                
+            } catch (SQLException e) {
+                System.err.println("[SERVER] Erreur INSERT audit: " + e.getMessage());
+            }
+        }
     }
+
+    /**
+     * Traiter rapport d'action corrective
+     */
+    private void traiterActionReport(String content) {
+        logMessage("ACTION REPORT: " + content);
+        System.out.println("[SERVER] Action executee: " + content);
+        
+        if (dbConnection != null && content.contains("INCIDENT:")) {
+            try {
+                int start = content.indexOf("INCIDENT:") + 9;
+                int end = content.indexOf("|", start);
+                if (end == -1) end = content.length();
+                String incidentId = content.substring(start, end);
+                
+                String sql = "UPDATE anomalies SET status = 'RESOLVED' WHERE id IN " +
+                             "(SELECT id FROM anomalies WHERE timestamp > datetime('now', '-2 minutes'))";
+                PreparedStatement stmt = dbConnection.prepareStatement(sql);
+                int rows = stmt.executeUpdate();
+                stmt.close();
+                
+                if (rows > 0) {
+                    logMessage("Anomalies marquees RESOLVED: " + rows + " lignes");
+                }
+            } catch (Exception e) {
+                System.err.println("[SERVER] Erreur UPDATE status: " + e.getMessage());
+            }
+        }
+    }
+    
+    /**
+     * Ajouter une alerte en mémoire et évaluer l'incident
+     */
+    private void addRecentAlert(String type, String host, float value) {
+        long now = System.currentTimeMillis();
+        recentAlerts.add(new Alert(host, type, value, now));
+        pruneOldAlerts();
+        evaluateAlerts(type);
+    }
+
+    /**
+     * Supprimer les alertes hors de la fenêtre temporelle
+     */
+    private void pruneOldAlerts() {
+        long cutoff = System.currentTimeMillis() - (windowSeconds * 1000L);
+        synchronized(recentAlerts) {
+            Iterator<Alert> it = recentAlerts.iterator();
+            while (it.hasNext()) {
+                Alert a = it.next();
+                if (a.timestamp < cutoff) it.remove();
+            }
+        }
+    }
+
+    /**
+     * Évaluer les alertes et classifier l'incident
+     */
+    private void evaluateAlerts(String type) {
+        List<String> hosts = new ArrayList<String>();
+        synchronized(recentAlerts) {
+            for (Alert a : recentAlerts) {
+                if (a.type.equals(type) && !hosts.contains(a.host)) {
+                    hosts.add(a.host);
+                }
+            }
+        }
+
+        int uniqueHosts = hosts.size();
+        System.out.println("[SERVER] Aggregation: type=" + type + " | hosts=" + uniqueHosts + "/" + thresholdCollective);
+
+        if (uniqueHosts >= thresholdCollective) {
+            String incidentId = UUID.randomUUID().toString();
+            logMessage("INCIDENT COLLECTIF: " + type + " | hosts=" + uniqueHosts + " | id=" + incidentId);
+            System.out.println("[SERVER] INCIDENT COLLECTIF detecte - Action KILL sur tous les hosts");
+            
+            for (String host : hosts) {
+                sendAuditRequest(host, incidentId, type, "kill");
+            }
+            
+        } else {
+            System.out.println("[SERVER] Incident individuel - Actions douces");
+            
+            for (String host : hosts) {
+                String incidentId = UUID.randomUUID().toString();
+                String action = "renice";
+                if (type.equalsIgnoreCase("BW") || type.equalsIgnoreCase("bandwidth")) {
+                    action = "throttle";
+                }
+                sendAuditRequest(host, incidentId, type, action);
+            }
+        }
+    }
+
+    /**
+     * Créer et envoyer un agent mobile d'audit
+     */
+    private void sendAuditRequest(String host, String incidentId, String type, String action) {
+    try {
+        // Construire le nom correct du container
+        String containerName = "Container-1";  // ← CHANGEMENT ICI
+        // u2 → Container-1@10.0.0.2
+        // u1 → Container-1@10.0.0.1
+        // u3 → Container-1@10.0.0.3
+        
+        Object[] args = new Object[] { containerName, incidentId, host, action };
+        //                              ↑ Nom correct du container maintenant
+        
+        jade.wrapper.ContainerController cc = getContainerController();
+        String agentName = "audit_" + host + "_" + System.currentTimeMillis();
+        jade.wrapper.AgentController ac = cc.createNewAgent(agentName, "AgentAuditMobile", args);
+        ac.start();
+        
+        logMessage("AgentMobile cree: " + agentName + " | container=" + containerName + " | action=" + action);
+        System.out.println("[SERVER] AgentMobile lance: " + agentName + " vers " + containerName + " (action: " + action + ")");
+        
+    } catch (Exception e) {
+        System.err.println("[SERVER] Erreur creation AgentMobile: " + e.getMessage());
+        e.printStackTrace();
+    }
+}
     
     /**
      * Connexion à la base de données SQLite
@@ -309,15 +336,18 @@ public class AgentServeurCentral extends Agent {
             Class.forName("org.sqlite.JDBC");
             dbConnection = DriverManager.getConnection("jdbc:sqlite:" + dbPath);
             System.out.println("[SERVER] Connexion BD: OK");
-            // Ensure audits table exists
-            try {
-                String sqlCreate = "CREATE TABLE IF NOT EXISTS audits (id INTEGER PRIMARY KEY AUTOINCREMENT, incident_id TEXT, host TEXT, report TEXT, created_at DATETIME DEFAULT CURRENT_TIMESTAMP)";
-                PreparedStatement ps = dbConnection.prepareStatement(sqlCreate);
-                ps.execute();
-                ps.close();
-            } catch (SQLException e) {
-                System.err.println("[SERVER] Erreur creation table audits: " + e.getMessage());
-            }
+            
+            String sqlCreate = "CREATE TABLE IF NOT EXISTS audits (" +
+                              "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                              "incident_id TEXT, " +
+                              "host TEXT, " +
+                              "report TEXT, " +
+                              "created_at DATETIME DEFAULT CURRENT_TIMESTAMP)";
+            PreparedStatement ps = dbConnection.prepareStatement(sqlCreate);
+            ps.execute();
+            ps.close();
+            System.out.println("[SERVER] Table audits: OK");
+            
         } catch (Exception e) {
             System.err.println("[SERVER] Erreur connexion BD: " + e.getMessage());
             System.err.println("[SERVER] Continuera sans BD");
@@ -347,7 +377,7 @@ public class AgentServeurCentral extends Agent {
             stmt.close();
             
         } catch (SQLException e) {
-            System.err.println("[SERVER] Erreur INSERT BD: " + e.getMessage());
+            System.err.println("[SERVER] Erreur INSERT anomalie: " + e.getMessage());
         }
     }
     
